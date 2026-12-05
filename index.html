@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bio Nature Argan – Huile d’argan bio du Maroc</title>
+<meta name="description" content="Huile d’argan bio du Maroc, 100 % naturelle, pressée à froid et issue de coopératives marocaines.">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+
+<header class="site-header">
+  <a class="logo" href="#accueil">Bio Nature Argan</a>
+  <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">
+    <span></span><span></span><span></span>
+  </button>
+  <nav id="menu" class="menu">
+    <a href="#accueil">Accueil</a>
+    <a href="#apropos">À propos</a>
+    <a href="#produits">Produits</a>
+    <a href="#bienfaits">Bienfaits</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section id="accueil" class="hero">
+    <div class="hero-text">
+      <h1>Bio Nature Argan</h1>
+      <p class="subtitle">L’huile d’argan bio du Maroc pour une beauté naturelle</p>
+      <a class="btn" href="#produits">Découvrir nos produits</a>
+    </div>
+    <svg class="drop" viewBox="0 0 200 260" role="img" aria-label="Goutte d’huile d’argan">
+      <defs>
+        <linearGradient id="oil" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#e3be6a"/>
+          <stop offset="1" stop-color="#a97c24"/>
+        </linearGradient>
+      </defs>
+      <path d="M100 10C100 10 25 100 25 160a75 75 0 0 0 150 0C175 100 100 10 100 10Z" fill="url(#oil)"/>
+      <path d="M62 150c0 28 14 50 36 56" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="8" stroke-linecap="round"/>
+    </svg>
+  </section>
+
+  <section id="apropos" class="section">
+    <div class="narrow">
+      <h2>À propos</h2>
+      <p>Bio Nature Argan propose une huile d’argan <strong>100 % naturelle</strong>, <strong>pressée à froid</strong> et issue de <strong>coopératives marocaines</strong>.</p>
+      <p>Le pressage à froid préserve les qualités naturelles de l’huile, et le travail avec les coopératives soutient les savoir-faire locaux du Maroc.</p>
+    </div>
+  </section>
+
+  <section id="produits" class="section alt">
+    <h2>Produits</h2>
+    <div class="grid three">
+      <article class="card">
+        <svg class="mini" viewBox="0 0 60 80" aria-hidden="true"><path d="M30 4C30 4 8 30 8 50a22 22 0 0 0 44 0C52 30 30 4 30 4Z" fill="#c9a24a"/></svg>
+        <h3>Huile d’argan pure</h3>
+        <p>Une huile brute et sans additifs, à utiliser sur le visage, le corps et les cheveux.</p>
+      </article>
+      <article class="card">
+        <svg class="mini" viewBox="0 0 60 80" aria-hidden="true"><path d="M30 4C30 4 8 30 8 50a22 22 0 0 0 44 0C52 30 30 4 30 4Z" fill="#8a9250"/></svg>
+        <h3>Huile d’argan cosmétique</h3>
+        <p>Pensée pour les soins de beauté : une texture douce qui s’intègre à votre routine quotidienne.</p>
+      </article>
+      <article class="card">
+        <svg class="mini" viewBox="0 0 60 80" aria-hidden="true"><path d="M30 4C30 4 8 30 8 50a22 22 0 0 0 44 0C52 30 30 4 30 4Z" fill="#6b5a2e"/></svg>
+        <h3>Huile d’argan alimentaire</h3>
+        <p>Pour relever vos salades, vos plats et vos tartines avec le goût de l’argan.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="bienfaits" class="section">
+    <h2>Bienfaits</h2>
+    <ul class="grid four benefits">
+      <li><h3>Nourrit la peau</h3><p>Une peau douce et souple au quotidien.</p></li>
+      <li><h3>Renforce les cheveux</h3><p>Des cheveux plus brillants et plus résistants.</p></li>
+      <li><h3>Protège les ongles</h3><p>Des ongles mieux entretenus et moins cassants.</p></li>
+      <li><h3>Riche en vitamine E</h3><p>Un allié naturel pour prendre soin de soi.</p></li>
+    </ul>
+  </section>
+
+  <section id="contact" class="section alt">
+    <div class="narrow">
+      <h2>Contact</h2>
+      <form id="contact-form" novalidate>
+        <label for="nom">Nom</label>
+        <input id="nom" name="nom" type="text" autocomplete="name" required>
+        <span class="error" data-for="nom"></span>
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+        <span class="error" data-for="email"></span>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+        <span class="error" data-for="message"></span>
+
+        <button class="btn" type="submit">Envoyer</button>
+        <p id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p class="footer-brand">Bio Nature Argan</p>
+  <nav class="footer-links" aria-label="Informations légales">
+    <a href="#">Mentions légales</a>
+    <a href="#">Politique de confidentialité</a>
+  </nav>
+  <nav class="footer-links" aria-label="Réseaux sociaux">
+    <a href="#" rel="noopener">Instagram</a>
+    <a href="#" rel="noopener">Facebook</a>
+    <a href="#" rel="noopener">TikTok</a>
+  </nav>
+  <p class="copy">© <span id="year">2026</span> Bio Nature Argan</p>
+</footer>
+
+</body>
+</html>
