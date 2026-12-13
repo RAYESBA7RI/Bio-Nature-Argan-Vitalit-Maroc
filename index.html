@@ -3,8 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bio Nature Argan – Huile d’argan bio du Maroc</title>
-<meta name="description" content="Huile d’argan bio du Maroc, 100 % naturelle, pressée à froid et issue de coopératives marocaines.">
+<title>Bio Nature Argan – Huile d’argan et amlou du Maroc</title>
+<meta name="description" content="Huile d’argan et amlou artisanaux de la vallée d’Ameln, dans le sud du Maroc : amandes et grains d’argan moulus à la meule de pierre.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Young+Serif&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <script src="script.js" defer></script>
 </head>
@@ -26,28 +29,42 @@
 
 <main>
   <section id="accueil" class="hero">
+    <svg class="scene" viewBox="0 0 800 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Un arganier avec des chèvres dans ses branches">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#26301a"/><stop offset="1" stop-color="#7a5a22"/>
+        </linearGradient>
+        <symbol id="goat" viewBox="0 0 60 44">
+          <ellipse cx="28" cy="20" rx="17" ry="8" fill="#14170d"/>
+          <path d="M40 16 L52 8 L56 13 L46 24Z" fill="#14170d"/>
+          <path d="M50 8 q-2-7 -7-7 M53 7 q1-6 6-6" stroke="#14170d" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M14 22 v18 M20 26 v14 M34 26 v14 M40 22 v18" stroke="#14170d" stroke-width="3" stroke-linecap="round"/>
+        </symbol>
+      </defs>
+      <rect width="800" height="420" fill="url(#sky)"/>
+      <circle cx="640" cy="120" r="46" fill="#e3be6a" opacity=".85"/>
+      <path d="M0 330 Q200 290 400 320 T800 300 V420 H0Z" fill="#1b2212"/>
+      <path d="M390 420 C380 340 400 300 380 250 M385 300 C340 270 300 260 270 200 M390 280 C440 250 480 230 520 170" stroke="#0f130a" stroke-width="18" fill="none" stroke-linecap="round"/>
+      <g fill="#33411f">
+        <circle cx="270" cy="170" r="62"/><circle cx="340" cy="130" r="74"/>
+        <circle cx="430" cy="120" r="70"/><circle cx="510" cy="150" r="60"/><circle cx="400" cy="185" r="62"/>
+      </g>
+      <use href="#goat" x="238" y="132" width="60" height="44"/>
+      <use href="#goat" x="470" y="100" width="54" height="40"/>
+      <use href="#goat" x="505" y="276" width="48" height="36"/>
+    </svg>
     <div class="hero-text">
       <h1>Bio Nature Argan</h1>
-      <p class="subtitle">L’huile d’argan bio du Maroc pour une beauté naturelle</p>
-      <a class="btn" href="#produits">Découvrir nos produits</a>
+      <p class="subtitle">Huile d’argan et amlou faits à la main dans la vallée d’Ameln, au sud du Maroc</p>
+      <a class="btn" href="#produits">Voir les produits</a>
     </div>
-    <svg class="drop" viewBox="0 0 200 260" role="img" aria-label="Goutte d’huile d’argan">
-      <defs>
-        <linearGradient id="oil" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#e3be6a"/>
-          <stop offset="1" stop-color="#a97c24"/>
-        </linearGradient>
-      </defs>
-      <path d="M100 10C100 10 25 100 25 160a75 75 0 0 0 150 0C175 100 100 10 100 10Z" fill="url(#oil)"/>
-      <path d="M62 150c0 28 14 50 36 56" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="8" stroke-linecap="round"/>
-    </svg>
   </section>
 
   <section id="apropos" class="section">
     <div class="narrow">
       <h2>À propos</h2>
-      <p>Bio Nature Argan propose une huile d’argan <strong>100 % naturelle</strong>, <strong>pressée à froid</strong> et issue de <strong>coopératives marocaines</strong>.</p>
-      <p>Le pressage à froid préserve les qualités naturelles de l’huile, et le travail avec les coopératives soutient les savoir-faire locaux du Maroc.</p>
+      <p>Nos produits viennent du sud du Maroc, de la région d’Ameln, au pied de l’Anti-Atlas, près de Tafraoute. Les grains d’argan et les amandes y sont travaillés de façon artisanale, <strong>moulus à la meule de pierre</strong>, comme le font les coopératives de la région.</p>
+      <p>Les grains destinés à l’alimentation sont <strong>torréfiés</strong> ; ceux destinés aux soins de la peau restent <strong>non torréfiés</strong>.</p>
     </div>
   </section>
 
@@ -55,21 +72,25 @@
     <h2>Produits</h2>
     <div class="grid three">
       <article class="card">
-        <svg class="mini" viewBox="0 0 60 80" aria-hidden="true"><path d="M30 4C30 4 8 30 8 50a22 22 0 0 0 44 0C52 30 30 4 30 4Z" fill="#c9a24a"/></svg>
-        <h3>Huile d’argan pure</h3>
-        <p>Une huile brute et sans additifs, à utiliser sur le visage, le corps et les cheveux.</p>
-      </article>
-      <article class="card">
-        <svg class="mini" viewBox="0 0 60 80" aria-hidden="true"><path d="M30 4C30 4 8 30 8 50a22 22 0 0 0 44 0C52 30 30 4 30 4Z" fill="#8a9250"/></svg>
-        <h3>Huile d’argan cosmétique</h3>
-        <p>Pensée pour les soins de beauté : une texture douce qui s’intègre à votre routine quotidienne.</p>
-      </article>
-      <article class="card">
-        <svg class="mini" viewBox="0 0 60 80" aria-hidden="true"><path d="M30 4C30 4 8 30 8 50a22 22 0 0 0 44 0C52 30 30 4 30 4Z" fill="#6b5a2e"/></svg>
         <h3>Huile d’argan alimentaire</h3>
-        <p>Pour relever vos salades, vos plats et vos tartines avec le goût de l’argan.</p>
+        <p>Grains torréfiés. Pour assaisonner salades, plats et tartines.</p>
+        <dl class="prices"><div><dt>500 ml</dt><dd>35 €</dd></div><div><dt>1 litre</dt><dd>70 €</dd></div></dl>
+      </article>
+      <article class="card">
+        <h3>Huile d’argan cosmétique</h3>
+        <p>Grains non torréfiés. Pour la peau, à intégrer à votre routine de soin.</p>
+        <dl class="prices"><div><dt>100 ml</dt><dd>10 €</dd></div><div><dt>200 ml</dt><dd>18 €</dd></div></dl>
+      </article>
+      <article class="card">
+        <h3>Amlou</h3>
+        <p>Amandes grillées moulues à la pierre, avec 10 % d’huile d’argan par kilo. Nature ou au miel.</p>
+        <dl class="prices">
+          <div><dt>500 g nature</dt><dd>10 €</dd></div><div><dt>500 g au miel</dt><dd>18 €</dd></div>
+          <div><dt>1 kg nature</dt><dd>20 €</dd></div><div><dt>1 kg au miel</dt><dd>30 €</dd></div>
+        </dl>
       </article>
     </div>
+    <p class="note"><a href="#contact">Écrivez-nous</a> pour commander.</p>
   </section>
 
   <section id="bienfaits" class="section">
@@ -85,6 +106,7 @@
   <section id="contact" class="section alt">
     <div class="narrow">
       <h2>Contact</h2>
+      <p>Email : <a href="mailto:capten3arbi@proton.me">capten3arbi@proton.me</a></p>
       <form id="contact-form" novalidate>
         <label for="nom">Nom</label>
         <input id="nom" name="nom" type="text" autocomplete="name" required>

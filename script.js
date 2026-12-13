@@ -1,55 +1,39 @@
-document.addEventListener('DOMContentLoaded', () => {
-  // Année du pied de page
-  document.getElementById('year').textContent = new Date().getFullYear();
+// Adresse qui reçoit les messages du formulaire.
+const CONTACT_EMAIL = "capten3arbi@proton.me";
 
-  // Menu mobile
-  const toggle = document.querySelector('.menu-toggle');
-  const menu = document.getElementById('menu');
+document.getElementById("year").textContent = new Date().getFullYear();
 
-  const setMenu = (open) => {
-    menu.classList.toggle('open', open);
-    toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
-  };
+const toggle = document.querySelector(".menu-toggle");
+const menu = document.getElementById("menu");
+function setMenu(open) {
+  menu.classList.toggle("open", open);
+  toggle.setAttribute("aria-expanded", String(open));
+  toggle.setAttribute("aria-label", open ? "Fermer le menu" : "Ouvrir le menu");
+}
+toggle.addEventListener("click", () => setMenu(!menu.classList.contains("open")));
+menu.addEventListener("click", (e) => { if (e.target.tagName === "A") setMenu(false); });
 
-  toggle.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
-  menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
-
-  // Formulaire de contact
-  const form = document.getElementById('contact-form');
-  const status = document.getElementById('form-status');
-  const emailOk = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-
-  const rules = {
-    nom: (v) => (v.trim().length >= 2 ? '' : 'Indiquez votre nom.'),
-    email: (v) => (emailOk(v.trim()) ? '' : 'Indiquez une adresse email valide.'),
-    message: (v) => (v.trim().length >= 10 ? '' : 'Votre message doit contenir au moins 10 caractères.')
-  };
-
-  const check = (field) => {
-    const msg = rules[field.name](field.value);
-    form.querySelector(`.error[data-for="${field.name}"]`).textContent = msg;
-    field.setAttribute('aria-invalid', msg ? 'true' : 'false');
-    return !msg;
-  };
-
-  form.querySelectorAll('input, textarea').forEach((f) => {
-    f.addEventListener('blur', () => check(f));
-    f.addEventListener('input', () => { if (f.getAttribute('aria-invalid') === 'true') check(f); });
-  });
-
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const fields = [...form.querySelectorAll('input, textarea')];
-    const valid = fields.map(check).every(Boolean);
-    if (!valid) {
-      status.textContent = 'Corrigez les champs indiqués, puis cliquez sur Envoyer.';
-      fields.find((f) => f.getAttribute('aria-invalid') === 'true').focus();
-      return;
-    }
-    // Démo : aucun envoi réel. Branchez ici votre service (Formspree, backend, etc.).
-    form.reset();
-    status.textContent = 'Merci ! Votre message a bien été envoyé.';
-  });
+const form = document.getElementById("contact-form");
+const status = document.getElementById("form-status");
+const messages = {
+  nom: "Indiquez votre nom.",
+  email: "Indiquez une adresse email valide.",
+  message: "Écrivez votre message."
+};
+function check(field) {
+  const err = form.querySelector('.error[data-for="' + field.name + '"]');
+  const ok = field.value.trim() !== "" && field.checkValidity();
+  err.textContent = ok ? "" : messages[field.name];
+  field.setAttribute("aria-invalid", String(!ok));
+  return ok;
+}
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const fields = [...form.querySelectorAll("input, textarea")];
+  const valid = fields.map(check).every(Boolean);
+  if (!valid) { status.textContent = "Corrigez les champs indiqués."; return; }
+  const subject = encodeURIComponent("Message de " + form.nom.value.trim());
+  const body = encodeURIComponent(form.message.value.trim() + "\n\n" + form.nom.value.trim() + " – " + form.email.value.trim());
+  status.textContent = "Votre application de messagerie va s’ouvrir pour envoyer le message.";
+  window.location.href = "mailto:" + CONTACT_EMAIL + "?subject=" + subject + "&body=" + body;
 });
