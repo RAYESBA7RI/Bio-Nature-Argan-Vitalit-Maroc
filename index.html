@@ -9,6 +9,20 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Young+Serif&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+/* Maquetación: texto a la izquierda, fotos en columna a la derecha */
+.two-col{max-width:1100px;margin:0 auto}
+.two-col img,.card img{max-width:100%;height:auto;display:block}
+@media (min-width:800px){
+  .two-col{display:grid;grid-template-columns:1fr 360px;gap:2.5rem;align-items:start}
+  .two-col .narrow{max-width:none;margin:0}
+  .two-col .photos{display:flex;flex-direction:column;gap:1.5rem}
+  #produits .grid.three{grid-template-columns:1fr;max-width:1000px;margin:0 auto}
+  #produits .card{display:grid;grid-template-columns:1fr 300px;column-gap:2rem;align-items:start}
+  #produits .card img{grid-column:2;grid-row:1 / span 3}
+  #produits .card h3,#produits .card p,#produits .card .prices{grid-column:1}
+}
+</style>
 <script src="script.js" defer></script>
 </head>
 <body>
@@ -37,6 +51,7 @@
   </section>
 
   <section id="apropos" class="section">
+    <div class="two-col">
     <div class="narrow">
       <h2>À propos</h2>
       <p>Nos produits viennent du sud du Maroc, de la région d’Ameln, au pied de l’Anti-Atlas, près de Tafraoute. Les grains d’argan et les amandes y sont travaillés de façon artisanale, <strong>moulus à la meule de pierre</strong>, comme le font les coopératives de la région.</p>
@@ -45,6 +60,7 @@
     <div class="photos">
       <figure><img src="recolte-manuelle.jpg" alt="Deux femmes récoltent à la main les fruits de l’arganier" loading="lazy"><figcaption>Cueillis à la main, avec patience et savoir-faire.</figcaption></figure>
       <figure><img src="aceite-argan.jpeg" alt="Une femme moud les grains d’argan à la meule de pierre" loading="lazy"><figcaption>Moulus à la pierre, selon la tradition du Sud marocain.</figcaption></figure>
+    </div>
     </div>
   </section>
 
@@ -88,8 +104,12 @@
 
   <section id="article" class="section alt">
     <div class="narrow">
-     
-    
+      <h2>Amlou et amandes : un allié naturel pour vos muscles</h2>
+      <figure>
+        <img src="amlou-gimnasio.jpg" alt="Deux pots d’amlou, 1 kg et ½ kg, devant un athlète à la barre de traction" loading="lazy">
+        <figcaption>Amlou artisanal du Sud marocain, en pots de 1 kg et ½ kg</figcaption>
+      </figure>
+      <p>Les amandes sont riches en protéines, en vitamine E, en magnésium, en calcium, en phosphore et en vitamines du groupe B. Les protéines contribuent à la croissance et au maintien de la masse musculaire, et le magnésium au bon fonctionnement des muscles ainsi qu’à la réduction de la fatigue. Moulues en amlou avec l’huile d’argan, elles forment une pâte énergétique, facile à tartiner avant ou après l’entraînement. Un allié naturel pour les sportifs, dans le cadre d’une alimentation équilibrée.</p>
     </div>
   </section>
 
