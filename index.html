@@ -1,3 +1,5 @@
+Index
+ · HTML
 <!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -12,7 +14,7 @@
 <script src="script.js" defer></script>
 </head>
 <body>
-
+ 
 <header class="site-header">
   <a class="logo" href="#accueil"><span class="bio">Bio Nature</span> <span class="argan">Argan</span></a>
   <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">
@@ -26,18 +28,18 @@
     <a href="#contact">Contact</a>
   </nav>
 </header>
-
+ 
 <main>
   <section id="accueil" class="hero">
-    <!-- CAMBIA "arbol-cabras.jpg" por el nombre real de tu foto del árbol con cabras -->
-    <img class="hero-img" src="arbol-cabras.jpg" alt="Arganier avec des chèvres dans le sud du Maroc">
+    <!-- Foto de portada: cabrasud.jpg -->
+    <img class="hero-img" src="cabrasud.jpg" alt="Arganier avec des chèvres dans le sud du Maroc">
     <div class="hero-text">
       <h1><span class="bio">Bio Nature</span> <span class="argan">Argan</span></h1>
       <p class="subtitle">Huile d’argan et amlou faits à la main dans la vallée d’Ameln, au sud du Maroc</p>
       <a class="btn" href="#produits">Voir les produits</a>
     </div>
   </section>
-
+ 
   <section id="apropos" class="section">
     <div class="two-col">
       <div class="photos">
@@ -51,7 +53,7 @@
       </div>
     </div>
   </section>
-
+ 
   <section id="produits" class="section alt">
     <h2>Produits</h2>
     <div class="grid three">
@@ -79,7 +81,7 @@
     </div>
     <p class="note"><a href="#contact">Écrivez-nous</a> ou contactez-nous sur <a href="https://wa.me/34671869259" rel="noopener">WhatsApp</a> pour commander.</p>
   </section>
-
+ 
   <section id="bienfaits" class="section">
     <h2>Bienfaits</h2>
     <ul class="grid four benefits">
@@ -89,7 +91,7 @@
       <li><h3>Riche en vitamine E</h3><p>Un allié naturel pour prendre soin de soi.</p></li>
     </ul>
   </section>
-
+ 
   <section id="article" class="section alt">
     <div class="narrow">
       <h2>Amlou et amandes : un allié naturel pour vos muscles</h2>
@@ -100,7 +102,7 @@
       <p>Les amandes sont riches en protéines, en vitamine E, en magnésium, en calcium, en phosphore et en vitamines du groupe B. Les protéines contribuent à la croissance et au maintien de la masse musculaire, et le magnésium au bon fonctionnement des muscles ainsi qu’à la réduction de la fatigue. Moulues en amlou avec l’huile d’argan, elles forment une pâte énergétique, facile à tartiner avant ou après l’entraînement. Un allié naturel pour les sportifs, dans le cadre d’une alimentation équilibrée.</p>
     </div>
   </section>
-
+ 
   <section id="contact" class="section">
     <div class="narrow">
       <h2>Contact</h2>
@@ -110,22 +112,22 @@
         <label for="nom">Nom</label>
         <input id="nom" name="nom" type="text" autocomplete="name" required>
         <span class="error" data-for="nom"></span>
-
+ 
         <label for="email">Email</label>
         <input id="email" name="email" type="email" autocomplete="email" required>
         <span class="error" data-for="email"></span>
-
+ 
         <label for="message">Message</label>
         <textarea id="message" name="message" rows="5" required></textarea>
         <span class="error" data-for="message"></span>
-
+ 
         <button class="btn" type="submit">Envoyer</button>
         <p id="form-status" role="status" aria-live="polite"></p>
       </form>
     </div>
   </section>
 </main>
-
+ 
 <footer class="site-footer">
   <p class="footer-brand">Bio Nature Argan</p>
   <nav class="footer-links" aria-label="Informations légales">
@@ -139,6 +141,6 @@
   </nav>
   <p class="copy">© <span id="year">2026</span> Bio Nature Argan</p>
 </footer>
-
+ 
 </body>
 </html>
