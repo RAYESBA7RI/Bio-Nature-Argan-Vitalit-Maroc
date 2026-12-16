@@ -1,3 +1,4 @@
+
 /* ===== Bio Nature Argan – hoja de estilos ===== */
 :root{
   --beige:#F6EEDF;
@@ -37,7 +38,7 @@ p{margin:0 0 1.1rem}
  
 /* Portada: imagen arriba, título debajo, texto abajo */
 .hero{background:var(--beige);text-align:center}
-.hero-img{display:block;width:100%;height:55vh;min-height:280px;max-height:560px;object-fit:cover}
+.hero-img{display:block;width:100%;height:55vh;min-height:280px;max-height:620px;object-fit:cover;object-position:center 42%}
 .hero-text{max-width:900px;margin:0 auto;padding:2.5rem 1.5rem 3.5rem}
 .hero h1{font-size:clamp(2.8rem,8vw,5rem);margin-bottom:1.2rem}
 .subtitle{font-size:1.5rem;max-width:34ch;margin:0 auto 2rem}
