@@ -1,152 +1,106 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bio Nature Argan – Huile d’argan et amlou du Maroc</title>
-<meta name="description" content="Huile d’argan et amlou artisanaux de la vallée d’Ameln, dans le sud du Maroc : amandes et grains d’argan moulus à la meule de pierre.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Young+Serif&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<style>
-/* Maquetación: texto a la izquierda, fotos en columna a la derecha */
-.two-col{max-width:1100px;margin:0 auto}
-.two-col img,.card img{max-width:100%;height:auto;display:block}
-@media (min-width:800px){
-  .two-col{display:grid;grid-template-columns:1fr 360px;gap:2.5rem;align-items:start}
-  .two-col .narrow{max-width:none;margin:0}
-  .two-col .photos{display:flex;flex-direction:column;gap:1.5rem}
-  #produits .grid.three{grid-template-columns:1fr;max-width:1000px;margin:0 auto}
-  #produits .card{display:grid;grid-template-columns:1fr 300px;column-gap:2rem;align-items:start}
-  #produits .card img{grid-column:2;grid-row:1 / span 3}
-  #produits .card h3,#produits .card p,#produits .card .prices{grid-column:1}
+/* ===== Bio Nature Argan – hoja de estilos ===== */
+:root{
+  --beige:#F6EEDF;
+  --beige-2:#EADBC2;
+  --marron-claro:#D8BC98;
+  --marron:#8A6240;
+  --texto:#3B2A1E;
+  --verde:#2E7D32;
+  --dorado:#B8860B;
+  --radio:10px;
 }
-</style>
-<script src="script.js" defer></script>
-</head>
-<body>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:112.5%} /* 18px base: letra más grande */
+body{margin:0;background:var(--beige);color:var(--texto);font-family:'Figtree',system-ui,sans-serif;font-size:1.1rem;line-height:1.7}
+a{color:var(--verde)}
+h1,h2,h3{font-family:'Young Serif',Georgia,serif;font-weight:400;line-height:1.2;margin:0 0 .8rem}
+h2{font-size:2.4rem;color:var(--verde)}
+h3{font-size:1.6rem}
+p{margin:0 0 1.1rem}
+.bio{color:var(--verde)}
+.argan{color:var(--dorado)}
 
-<header class="site-header">
-  <a class="logo" href="#accueil">Bio Nature Argan</a>
-  <button class="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu">
-    <span></span><span></span><span></span>
-  </button>
-  <nav id="menu" class="menu">
-    <a href="#accueil">Accueil</a>
-    <a href="#apropos">À propos</a>
-    <a href="#produits">Produits</a>
-    <a href="#bienfaits">Bienfaits</a>
-    <a href="#contact">Contact</a>
-  </nav>
-</header>
+/* Cabecera */
+.site-header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 1.5rem;background:var(--marron-claro);border-bottom:2px solid var(--marron)}
+.logo{font-family:'Young Serif',Georgia,serif;font-size:1.5rem;text-decoration:none;color:var(--verde)}
+.menu{display:flex;gap:1.6rem}
+.menu a{text-decoration:none;color:var(--texto);font-weight:600;font-size:1.1rem}
+.menu a:hover{color:var(--verde)}
+.menu-toggle{display:none;background:none;border:0;padding:.5rem;cursor:pointer}
+.menu-toggle span{display:block;width:26px;height:3px;margin:5px 0;background:var(--texto)}
+@media (max-width:799px){
+  .menu-toggle{display:block}
+  .menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--marron-claro);border-bottom:2px solid var(--marron)}
+  .menu a{padding:1rem 1.5rem;border-top:1px solid var(--marron)}
+  .menu-toggle[aria-expanded="true"]+.menu,.menu.open,.menu.is-open,.menu.active,.menu.show{display:flex}
+}
 
-<main>
-  <section id="accueil" class="hero">
-    <div class="hero-text">
-      <h1>Bio Nature Argan</h1>
-      <p class="subtitle">Huile d’argan et amlou faits à la main dans la vallée d’Ameln, au sud du Maroc</p>
-      <a class="btn" href="#produits">Voir les produits</a>
-    </div>
-  </section>
+/* Portada: imagen arriba, título debajo, texto abajo */
+.hero{background:var(--beige);text-align:center}
+.hero-img{display:block;width:100%;height:55vh;min-height:280px;max-height:560px;object-fit:cover}
+.hero-text{max-width:900px;margin:0 auto;padding:2.5rem 1.5rem 3.5rem}
+.hero h1{font-size:clamp(2.8rem,8vw,5rem);margin-bottom:1.2rem}
+.subtitle{font-size:1.5rem;max-width:34ch;margin:0 auto 2rem}
+.btn{display:inline-block;padding:.9rem 2rem;border:0;border-radius:var(--radio);background:var(--verde);color:#fff;font:600 1.15rem 'Figtree',sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#25652a}
 
-  <section id="apropos" class="section">
-    <div class="two-col">
-    <div class="narrow">
-      <h2>À propos</h2>
-      <p>Nos produits viennent du sud du Maroc, de la région d’Ameln, au pied de l’Anti-Atlas, près de Tafraoute. Les grains d’argan et les amandes y sont travaillés de façon artisanale, <strong>moulus à la meule de pierre</strong>, comme le font les coopératives de la région.</p>
-      <p>Les grains destinés à l’alimentation sont <strong>torréfiés</strong> ; ceux destinés aux soins de la peau restent <strong>non torréfiés</strong>.</p>
-    </div>
-    <div class="photos">
-      <figure><img src="recolte-manuelle.jpg" alt="Deux femmes récoltent à la main les fruits de l’arganier" loading="lazy"><figcaption>Cueillis à la main, avec patience et savoir-faire.</figcaption></figure>
-      <figure><img src="aceite-argan.jpeg" alt="Une femme moud les grains d’argan à la meule de pierre" loading="lazy"><figcaption>Moulus à la pierre, selon la tradition du Sud marocain.</figcaption></figure>
-    </div>
-    </div>
-  </section>
+/* Secciones */
+.section{padding:4rem 1.5rem;background:var(--beige)}
+.section.alt{background:var(--marron-claro)}
+.narrow{max-width:760px;margin:0 auto}
+.section>h2{max-width:1100px;margin:0 auto 2rem}
+.two-col{max-width:1100px;margin:0 auto}
+figure{margin:0}
+figcaption{font-size:1rem;margin-top:.5rem;font-style:italic}
 
-  <section id="produits" class="section alt">
-    <h2>Produits</h2>
-    <div class="grid three">
-      <article class="card">
-        <img src="argan-alimentaire.jpg" alt="Huile d’argan alimentaire et grains d’argan" loading="lazy">
-        <h3>Huile d’argan alimentaire</h3>
-        <p>L’or liquide du Sud marocain, pour sublimer salades, plats et tartines. Grains torréfiés.</p>
-        <dl class="prices"><div><dt>500 ml</dt><dd>390 MAD</dd></div><div><dt>1 litre</dt><dd>770 MAD</dd></div></dl>
-      </article>
-      <article class="card">
-        <img src="argan-cosmetique.jpg" alt="Flacon d’huile d’argan cosmétique" loading="lazy">
-        <h3>Huile d’argan cosmétique</h3>
-        <p>Un soin précieux, pour une peau douce et soignée au quotidien. Grains non torréfiés.</p>
-        <dl class="prices"><div><dt>100 ml</dt><dd>110 MAD</dd></div><div><dt>200 ml</dt><dd>190 MAD</dd></div></dl>
-      </article>
-      <article class="card">
-        <img src="amlou.jpg" alt="Amlou aux amandes, à l’huile d’argan et au miel" loading="lazy">
-        <h3>Amlou</h3>
-        <p>Le raffinement du Sud : amandes grillées moulues à la pierre, avec 10 % d’huile d’argan par kilo. Nature ou au miel.</p>
-        <dl class="prices">
-          <div><dt>500 g nature</dt><dd>90 MAD</dd></div><div><dt>500 g au miel</dt><dd>150 MAD</dd></div>
-          <div><dt>1 kg nature</dt><dd>180 MAD</dd></div><div><dt>1 kg au miel</dt><dd>220 MAD</dd></div>
-        </dl>
-      </article>
-    </div>
-    <p class="note"><a href="#contact">Écrivez-nous</a> ou contactez-nous sur <a href="https://wa.me/34671869259" rel="noopener">WhatsApp</a> pour commander.</p>
-  </section>
+/* TODAS las fotos del mismo tamaño */
+.photos img,.card img,#article img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:var(--radio)}
 
-  <section id="bienfaits" class="section">
-    <h2>Bienfaits</h2>
-    <ul class="grid four benefits">
-      <li><h3>Nourrit la peau</h3><p>Une peau douce et souple au quotidien.</p></li>
-      <li><h3>Renforce les cheveux</h3><p>Des cheveux plus brillants et plus résistants.</p></li>
-      <li><h3>Protège les ongles</h3><p>Des ongles mieux entretenus et moins cassants.</p></li>
-      <li><h3>Riche en vitamine E</h3><p>Un allié naturel pour prendre soin de soi.</p></li>
-    </ul>
-  </section>
+/* A propos: fotos a la IZQUIERDA, texto a la derecha */
+.two-col .photos{display:flex;flex-direction:column;gap:1.5rem;margin-bottom:2rem}
+.two-col .narrow{max-width:none;margin:0}
+@media (min-width:800px){
+  .two-col{display:grid;grid-template-columns:400px 1fr;gap:3rem;align-items:start}
+  .two-col .photos{margin-bottom:0}
+}
 
-  <section id="article" class="section alt">
-    <div class="narrow">
-      <h2>Amlou et amandes : un allié naturel pour vos muscles</h2>
-      <figure>
-        <img src="amlou-gimnasio.jpg" alt="Deux pots d’amlou, 1 kg et ½ kg, devant un athlète à la barre de traction" loading="lazy">
-        <figcaption>Amlou artisanal du Sud marocain, en pots de 1 kg et ½ kg</figcaption>
-      </figure>
-      <p>Les amandes sont riches en protéines, en vitamine E, en magnésium, en calcium, en phosphore et en vitamines du groupe B. Les protéines contribuent à la croissance et au maintien de la masse musculaire, et le magnésium au bon fonctionnement des muscles ainsi qu’à la réduction de la fatigue. Moulues en amlou avec l’huile d’argan, elles forment une pâte énergétique, facile à tartiner avant ou après l’entraînement. Un allié naturel pour les sportifs, dans le cadre d’une alimentation équilibrée.</p>
-    </div>
-  </section>
+/* Productos: foto a la IZQUIERDA, texto a la derecha */
+.grid.three{display:grid;grid-template-columns:1fr;gap:2.5rem;max-width:1100px;margin:0 auto}
+.card{background:var(--beige);border-radius:var(--radio);padding:1.5rem}
+.card img{margin-bottom:1rem}
+@media (min-width:800px){
+  .card{display:grid;grid-template-columns:400px 1fr;column-gap:2.5rem;align-items:start}
+  .card img{grid-column:1;grid-row:1 / span 3;margin-bottom:0}
+  .card h3,.card p,.card .prices{grid-column:2}
+}
+.prices{margin:1rem 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.8rem}
+.prices div{background:var(--beige-2);border-radius:var(--radio);padding:.7rem 1rem}
+.prices dt{font-weight:600}
+.prices dd{margin:0;color:var(--verde);font-weight:600;font-size:1.25rem}
+.note{max-width:1100px;margin:2rem auto 0;font-size:1.15rem}
 
-  <section id="contact" class="section">
-    <div class="narrow">
-      <h2>Contact</h2>
-      <p>Email : <a href="mailto:capten3arbi@proton.me">capten3arbi@proton.me</a></p>
-      <p>Mobile (WhatsApp) : <a href="https://wa.me/34671869259" rel="noopener">+34 671 869 259</a></p>
-      <form id="contact-form" novalidate>
-        <label for="nom">Nom</label>
-        <input id="nom" name="nom" type="text" autocomplete="name" required>
-        <span class="error" data-for="nom"></span>
+/* Beneficios */
+.benefits{list-style:none;margin:0 auto;padding:0;max-width:1100px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.5rem}
+.benefits li{background:var(--beige-2);border-radius:var(--radio);padding:1.5rem}
+.benefits h3{font-size:1.4rem;color:var(--verde)}
 
-        <label for="email">Email</label>
-        <input id="email" name="email" type="email" autocomplete="email" required>
-        <span class="error" data-for="email"></span>
+/* Artículo */
+#article figure{margin-bottom:1.5rem}
 
-        <label for="message">Message</label>
-        <textarea id="message" name="message" rows="5" required></textarea>
-        <span class="error" data-for="message"></span>
+/* Contacto */
+form{display:grid;gap:.4rem;margin-top:1.5rem}
+label{font-weight:600}
+input,textarea{width:100%;padding:.8rem 1rem;border:2px solid var(--marron);border-radius:var(--radio);background:#fff;font:inherit;color:var(--texto)}
+input:focus,textarea:focus,.btn:focus-visible,a:focus-visible{outline:3px solid var(--dorado);outline-offset:2px}
+.error{color:#a12a1a;font-size:1rem;min-height:1.2em}
+form .btn{justify-self:start;margin-top:.8rem}
 
-        <button class="btn" type="submit">Envoyer</button>
-        <p id="form-status" role="status" aria-live="polite"></p>
-      </form>
-    </div>
-  </section>
-</main>
-
-<footer class="site-footer">
-  <p class="footer-brand">Bio Nature Argan</p>
-  <nav class="footer-links" aria-label="Informations légales">
-    <a href="#">Mentions légales</a>
-    <a href="#">Politique de confidentialité</a>
-  </nav>
-  <nav class="footer-links" aria-label="Réseaux sociaux">
-    <a href="#" rel="noopener">Instagram</a>
-    <a href="#" rel="noopener">Facebook</a>
+/* Pie */
+.site-footer{background:var(--marron);color:var(--beige);text-align:center;padding:2.5rem 1.5rem}
+.site-footer a{color:var(--beige)}
+.footer-brand{font-family:'Young Serif',Georgia,serif;font-size:1.6rem;margin-bottom:.8rem}
+.footer-links{display:flex;justify-content:center;flex-wrap:wrap;gap:1.5rem;margin-bottom:.8rem}
+.copy{margin:1rem 0 0;font-size:1rem}  <a href="#" rel="noopener">Facebook</a>
     <a href="#" rel="noopener">TikTok</a>
   </nav>
   <p class="copy">© <span id="year">2026</span> Bio Nature Argan</p>
